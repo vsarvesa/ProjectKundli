@@ -127,23 +127,23 @@ export const MantraPlayer: React.FC<Props> = ({
   };
 
   return (
-    <div className="bg-slate-950/80 border border-amber-500/25 rounded-xl p-3.5 space-y-2">
+    <div className="border-l-2 border-amber-500/60 pl-4 py-1 space-y-2">
       <div className="flex items-start justify-between gap-3">
         <div>
           {title && (
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-amber-400 mb-0.5">
+            <div className="text-xs font-semibold uppercase tracking-wide text-amber-400 mb-0.5">
               {title}
             </div>
           )}
-          <div className="text-sm font-semibold text-amber-200">{mantra}</div>
-          <div className="text-base text-slate-100 mt-0.5 font-medium">{devanagari}</div>
+          <div className="text-base font-semibold text-amber-200">{mantra}</div>
+          <div className="text-lg text-slate-100 mt-0.5 font-medium">{devanagari}</div>
         </div>
 
         {supported && (
           <button
             type="button"
             onClick={handleToggleSpeak}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+            className={`shrink-0 px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer ${
               speaking
                 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                 : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30'
@@ -151,24 +151,24 @@ export const MantraPlayer: React.FC<Props> = ({
           >
             {speaking ? (
               <>
-                <Square className="w-3.5 h-3.5 fill-current" /> Stop
+                <Square className="w-4 h-4 fill-current" /> Stop
               </>
             ) : (
               <>
-                <Volume2 className="w-3.5 h-3.5" /> Listen
+                <Volume2 className="w-4 h-4" /> Listen
               </>
             )}
           </button>
         )}
       </div>
 
-      <div className="text-xs text-indigo-300 bg-indigo-950/40 border border-indigo-500/20 rounded-lg px-2.5 py-1.5">
+      <div className="text-sm text-indigo-300">
         <span className="text-slate-400 mr-1.5">How to pronounce:</span>
         <span className="font-mono">{phonetic}</span>
       </div>
 
-      {audioNote && <p className="text-[11px] text-amber-400">{audioNote}</p>}
-      {meaning && <p className="text-[11px] text-slate-400 leading-relaxed">{meaning}</p>}
+      {audioNote && <p className="text-xs text-amber-400">{audioNote}</p>}
+      {meaning && <p className="text-sm text-slate-400 leading-relaxed">{meaning}</p>}
     </div>
   );
 };

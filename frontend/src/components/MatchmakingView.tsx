@@ -699,27 +699,27 @@ const MatchPredictionCard: React.FC<{ icon: React.ReactNode; title: string; text
   title,
   text,
 }) => (
-  <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-    <h4 className="text-sm font-semibold text-slate-100 flex items-center gap-2 mb-2">
+  <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-2.5">
+    <h4 className="text-base font-semibold text-amber-300 flex items-center gap-2">
       {icon} {title}
     </h4>
-    <p className="text-sm text-slate-300 leading-relaxed">{text}</p>
+    <p className="text-base text-slate-200 leading-relaxed">{text}</p>
   </div>
 );
 
 const PartnerRemedyCard: React.FC<{ remedy: PartnerRemedy }> = ({ remedy }) => (
-  <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
-    <h4 className="text-sm font-semibold text-amber-300">{remedy.name} — Personal Remedies</h4>
-    <div className="space-y-1.5 text-xs">
-      <div className="flex justify-between py-1 border-b border-slate-800/60">
+  <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-4">
+    <h4 className="text-base font-semibold text-amber-300">{remedy.name} — Personal Remedies</h4>
+    <div className="space-y-2 text-sm">
+      <div className="flex justify-between py-1.5 border-b border-slate-800/60">
         <span className="text-slate-400">Primary Gemstone</span>
         <span className="text-slate-100 font-medium">{remedy.primary_gemstone}</span>
       </div>
-      <div className="flex justify-between py-1 border-b border-slate-800/60">
+      <div className="flex justify-between py-1.5 border-b border-slate-800/60">
         <span className="text-slate-400">Favorable Day</span>
         <span className="text-slate-100 font-medium">{remedy.favorable_day}</span>
       </div>
-      <div className="flex justify-between py-1 border-b border-slate-800/60">
+      <div className="flex justify-between py-1.5 border-b border-slate-800/60">
         <span className="text-slate-400">Lucky Color</span>
         <span className="text-slate-100 font-medium">{remedy.lucky_color}</span>
       </div>
@@ -731,7 +731,7 @@ const PartnerRemedyCard: React.FC<{ remedy: PartnerRemedy }> = ({ remedy }) => (
       phonetic={remedy.mantra_phonetic}
       meaning={remedy.mantra_meaning}
     />
-    <p className="text-xs text-slate-400 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+    <p className="text-sm text-slate-300 border-l-2 border-slate-600 pl-3.5 py-0.5">
       {remedy.guidance}
     </p>
   </div>

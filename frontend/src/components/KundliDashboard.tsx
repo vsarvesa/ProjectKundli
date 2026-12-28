@@ -101,7 +101,7 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${
+            className={`px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
               tab === t.key
                 ? 'bg-amber-500 text-slate-950 font-semibold'
                 : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
@@ -160,11 +160,11 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
 
           {/* Right: Basic Details, Panchang & Avakahada */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-              <h3 className="text-sm font-semibold text-amber-400 mb-3 flex items-center gap-2">
-                <Sun className="w-4 h-4" /> Core Horoscope Details
+            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-amber-400 mb-4 flex items-center gap-2">
+                <Sun className="w-5 h-5" /> Core Horoscope Details
               </h3>
-              <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-base">
                 <InfoItem label="Ascendant (Lagna)" value={`${data.basic_details.ascendant} (${data.basic_details.ascendant_sanskrit})`} />
                 <InfoItem label="Lagna Lord" value={data.basic_details.ascendant_lord} />
                 <InfoItem label="Moon Sign (Rashi)" value={`${data.basic_details.moon_sign} (${data.basic_details.moon_sign_sanskrit})`} />
@@ -177,41 +177,41 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
             </div>
 
             {data.character_profile && (
-              <div className="bg-slate-900/80 border border-indigo-500/30 rounded-2xl p-5 space-y-2.5">
+              <div className="bg-slate-900/70 border border-indigo-500/30 rounded-2xl p-6 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-amber-400 flex items-center gap-2">
-                    <User className="w-4 h-4" /> Character &amp; Nature
+                  <h3 className="text-base font-semibold text-amber-400 flex items-center gap-2">
+                    <User className="w-5 h-5" /> Character &amp; Nature
                   </h3>
-                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  <span className="text-xs px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                     {data.character_profile.headline}
                   </span>
                 </div>
-                <p className="text-sm text-slate-200 leading-relaxed">
+                <p className="text-base text-slate-200 leading-relaxed">
                   {plainEnglish
                     ? data.character_profile.plain_description
                     : data.character_profile.astro_description}
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {data.character_profile.traits.map((t, idx) => (
                     <span
                       key={idx}
-                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200"
+                      className="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-200"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-sm text-slate-400">
                   <span className="font-semibold text-slate-300">Basis: </span>
                   {data.character_profile.basis}
                 </div>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-                <h3 className="text-sm font-semibold text-amber-400 mb-3">Birth Panchang</h3>
-                <div className="space-y-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
+                <h3 className="text-base font-semibold text-amber-400 mb-3">Birth Panchang</h3>
+                <div className="space-y-2 text-sm">
                   <Row label="Vara (Day)" value={data.panchang.vara} />
                   <Row label="Tithi" value={data.panchang.tithi} />
                   <Row label="Nakshatra" value={data.panchang.nakshatra} />
@@ -220,9 +220,9 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                 </div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-                <h3 className="text-sm font-semibold text-amber-400 mb-3">Avakahada Chakra</h3>
-                <div className="space-y-2 text-xs">
+              <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
+                <h3 className="text-base font-semibold text-amber-400 mb-3">Avakahada Chakra</h3>
+                <div className="space-y-2 text-sm">
                   <Row label="Varna" value={data.avakahada.varna} />
                   <Row label="Vashya" value={data.avakahada.vashya} />
                   <Row label="Yoni" value={data.avakahada.yoni} />
@@ -513,13 +513,13 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                 )}
 
                 {pd.prediction && (
-                  <p className="text-sm text-slate-200 leading-relaxed">
+                  <p className="text-base text-slate-200 leading-relaxed">
                     {plainEnglish ? pd.plain_prediction || pd.prediction : pd.prediction}
                   </p>
                 )}
 
                 {pd.what_to_do && (
-                  <div className="text-xs text-emerald-200/95 bg-emerald-950/25 border border-emerald-500/20 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                  <div className="text-sm text-emerald-200/95 border-l-2 border-emerald-500/60 pl-3.5 py-0.5 leading-relaxed">
                     <span className="font-semibold text-emerald-300">What You Should Do: </span>
                     {pd.what_to_do}
                   </div>
@@ -606,7 +606,7 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                   </div>
                 )}
 
-                <p className="text-sm text-slate-200 leading-relaxed">
+                <p className="text-base text-slate-200 leading-relaxed">
                   {plainEnglish ? md.plain_prediction || md.prediction : md.prediction}
                 </p>
               </div>
@@ -774,20 +774,20 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                     key={idx}
                     className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3 flex flex-col justify-between"
                   >
-                    <div className="space-y-2.5">
-                      <h4 className="text-sm font-bold text-amber-300">
+                    <div className="space-y-3">
+                      <h4 className="text-base font-bold text-amber-300">
                         {plainEnglish ? rem.plain_title : rem.category}
                       </h4>
-                      <p className="text-xs text-slate-200 leading-relaxed">
+                      <p className="text-base text-slate-200 leading-relaxed">
                         {plainEnglish ? rem.plain_note : rem.astro_note}
                       </p>
-                      <div className="text-xs text-emerald-200/95 bg-emerald-950/25 border border-emerald-500/20 rounded-xl px-3 py-2.5 leading-relaxed">
+                      <div className="text-sm text-emerald-200/95 border-l-2 border-emerald-500/60 pl-3.5 py-0.5 leading-relaxed">
                         <span className="font-semibold text-emerald-300">What to Do: </span>
                         {rem.action}
                       </div>
                     </div>
 
-                    <div className="space-y-2 pt-1">
+                    <div className="space-y-2.5 pt-2">
                       <MantraPlayer
                         title="Recommended Mantra"
                         mantra={rem.mantra}
@@ -795,7 +795,7 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                         phonetic={rem.mantra_phonetic}
                         meaning={rem.mantra_meaning}
                       />
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         <span className="font-semibold text-slate-300">Basis: </span>
                         {rem.basis}
                       </div>
@@ -1166,8 +1166,8 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                   </div>
                 )}
 
-                <p className="text-sm text-slate-200 leading-relaxed">{item.what_to_do}</p>
-                <div className="text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2">
+                <p className="text-base text-slate-200 leading-relaxed">{item.what_to_do}</p>
+                <div className="text-sm text-slate-300 border-l-2 border-amber-500/50 pl-3.5 py-0.5">
                   <span className="text-amber-400 font-semibold">Daily Practice: </span>
                   {item.practice}
                 </div>
@@ -1181,14 +1181,14 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
 };
 
 const InfoItem: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2">
-    <div className="text-[11px] text-slate-400">{label}</div>
-    <div className="text-sm font-medium text-slate-100 mt-0.5">{value}</div>
+  <div className="py-2 border-b border-slate-800/70">
+    <div className="text-xs text-slate-400">{label}</div>
+    <div className="text-base font-medium text-slate-100 mt-0.5">{value}</div>
   </div>
 );
 
 const Row: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div className="flex items-center justify-between py-1 border-b border-slate-800/60 last:border-b-0">
+  <div className="flex items-center justify-between py-1.5 border-b border-slate-800/60 last:border-b-0">
     <span className="text-slate-400">{label}</span>
     <span className="text-slate-100 font-medium text-right">{value}</span>
   </div>
@@ -1201,22 +1201,22 @@ const PredictionCard: React.FC<{
   section?: PredictionSection;
   plainEnglish?: boolean;
 }> = ({ icon, title, text, section, plainEnglish = false }) => (
-  <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
-    <h4 className="text-sm font-semibold text-amber-300 flex items-center gap-2">
+  <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-3.5">
+    <h4 className="text-base font-semibold text-amber-300 flex items-center gap-2">
       {icon} {title}
     </h4>
     {section ? (
       plainEnglish ? (
         <>
-          <p className="text-sm text-slate-200 leading-relaxed">
+          <p className="text-base text-slate-200 leading-relaxed">
             {section.plain_summary || section.overview}
           </p>
-          <div className="text-xs text-emerald-300/90 bg-emerald-950/25 border border-emerald-500/20 rounded-xl px-3 py-2">
+          <div className="text-sm text-emerald-300/95 border-l-2 border-emerald-500/60 pl-3.5 py-0.5">
             <span className="font-semibold">Guidance: </span>
             {section.advice}
           </div>
           {section.basis && (
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               <span className="font-semibold text-slate-300">Basis: </span>
               {section.basis}
             </div>
@@ -1224,22 +1224,22 @@ const PredictionCard: React.FC<{
         </>
       ) : (
         <>
-          <p className="text-sm text-slate-200 leading-relaxed">{section.overview}</p>
-          <div className="text-xs text-indigo-200/90 bg-indigo-950/35 border border-indigo-500/20 rounded-xl px-3 py-2.5 leading-relaxed">
+          <p className="text-base text-slate-200 leading-relaxed">{section.overview}</p>
+          <div className="text-sm text-indigo-200/95 border-l-2 border-indigo-400/60 pl-3.5 py-0.5 leading-relaxed">
             <span className="font-semibold text-indigo-300">Star &amp; Lagna Influence: </span>
             {section.star_lagna}
           </div>
-          <ul className="space-y-1 text-xs text-slate-300 list-disc list-inside">
+          <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside">
             {section.highlights.map((h, i) => (
               <li key={i}>{h}</li>
             ))}
           </ul>
-          <div className="text-xs text-emerald-300/90 bg-emerald-950/25 border border-emerald-500/20 rounded-xl px-3 py-2">
+          <div className="text-sm text-emerald-300/95 border-l-2 border-emerald-500/60 pl-3.5 py-0.5">
             <span className="font-semibold">Guidance: </span>
             {section.advice}
           </div>
           {section.basis && (
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               <span className="font-semibold text-slate-300">Basis: </span>
               {section.basis}
             </div>
@@ -1247,7 +1247,7 @@ const PredictionCard: React.FC<{
         </>
       )
     ) : (
-      <p className="text-sm text-slate-300 leading-relaxed">{text}</p>
+      <p className="text-base text-slate-300 leading-relaxed">{text}</p>
     )}
   </div>
 );

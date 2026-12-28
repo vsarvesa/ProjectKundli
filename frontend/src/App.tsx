@@ -71,7 +71,7 @@ export function App() {
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col">
       {/* Top Navbar */}
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-30 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-bold">
               <Sparkles className="w-5 h-5" />
@@ -139,11 +139,11 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Saved Profiles Sidebar */}
         <aside className="lg:col-span-3 space-y-3 no-print">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
               Saved Profiles ({profiles.length})
             </h2>
           </div>
@@ -167,11 +167,11 @@ export function App() {
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="font-semibold text-sm text-slate-100 truncate">{p.name}</div>
-                      <div className="text-xs text-slate-400 mt-0.5">
+                      <div className="font-semibold text-base text-slate-100 truncate">{p.name}</div>
+                      <div className="text-sm text-slate-400 mt-0.5">
                         {p.dob} • {p.tob}
                       </div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">{p.pob}</div>
+                      <div className="text-xs text-slate-500 truncate mt-0.5">{p.pob}</div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
