@@ -106,7 +106,7 @@ export const ProfileForm: React.FC<Props> = ({ onCreated, initialProfile, onUpda
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+    <form onSubmit={handleSubmit} className="bg-slate-900/65 backdrop-blur-md border border-white/10 rounded-3xl p-7 sm:p-8 shadow-2xl shadow-black/30 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-semibold text-amber-400 flex items-center gap-2">

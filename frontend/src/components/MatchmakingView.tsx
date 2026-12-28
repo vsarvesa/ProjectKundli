@@ -135,8 +135,8 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
   };
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleMatch} className="space-y-5">
+    <div className="space-y-8">
+      <form onSubmit={handleMatch} className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-amber-400 flex items-center gap-2">
@@ -165,7 +165,7 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
         )}
 
         {/* Side-by-side Boy & Girl Input Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <PartnerInputCard
             title="Boy's Details (Groom)"
             accent="indigo"
@@ -237,7 +237,7 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
       {result && (
         <div className="space-y-6 pt-2">
           {/* Score Summary & Quality Indicator */}
-          <div className="bg-gradient-to-br from-rose-950/40 via-slate-900 to-slate-900 border border-amber-500/30 rounded-2xl p-6 space-y-5">
+          <div className="bg-gradient-to-br from-rose-950/35 via-slate-900/75 to-slate-900/70 backdrop-blur-md border border-amber-500/30 rounded-3xl p-7 sm:p-8 space-y-6 shadow-2xl shadow-black/30">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
               <div className="text-center md:border-r border-slate-800 pr-4 space-y-2">
                 {result.indicator && (

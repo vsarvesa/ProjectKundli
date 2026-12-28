@@ -61,9 +61,9 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
     selectedPdMd.antardashas.find((a) => a.lord === pdAdLord) || selectedPdMd.antardashas[0];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-br from-indigo-950/80 via-slate-900 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-gradient-to-br from-indigo-950/60 via-slate-900/80 to-slate-900/70 backdrop-blur-md border border-indigo-500/25 rounded-3xl p-7 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 shadow-2xl shadow-black/30">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="text-2xl font-bold text-amber-400">{data.meta.name}</h2>
@@ -96,15 +96,15 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3 no-print">
+      <div className="flex flex-wrap gap-2.5 border-b border-white/10 pb-4 no-print">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
+            className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
               tab === t.key
-                ? 'bg-amber-500 text-slate-950 font-semibold'
-                : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-semibold shadow-lg shadow-amber-500/20'
+                : 'bg-slate-900/60 text-slate-300 border border-white/5 hover:bg-slate-800/80 hover:text-white'
             }`}
           >
             {t.label}
@@ -114,9 +114,9 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
 
       {/* TAB 1: Charts & Panchang */}
       {tab === 'overview' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Chart Viewer */}
-          <div className="lg:col-span-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div className="lg:col-span-6 bg-slate-900/60 backdrop-blur-md border border-white/8 rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl shadow-black/20">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
                 {(['d1', 'moon', 'd9', 'd10'] as const).map((ck) => (
@@ -243,29 +243,29 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-950 text-slate-400 text-xs uppercase">
                 <tr>
-                  <th className="px-4 py-3">Planet</th>
-                  <th className="px-4 py-3">Sign (Rashi)</th>
-                  <th className="px-4 py-3">Degree</th>
-                  <th className="px-4 py-3">Nakshatra (Pada)</th>
-                  <th className="px-4 py-3">House</th>
-                  <th className="px-4 py-3">Dignity</th>
-                  <th className="px-4 py-3">Navamsa (D9)</th>
-                  <th className="px-4 py-3">Status</th>
+                  <th className="px-5 py-4">Planet</th>
+                  <th className="px-5 py-4">Sign (Rashi)</th>
+                  <th className="px-5 py-4">Degree</th>
+                  <th className="px-5 py-4">Nakshatra (Pada)</th>
+                  <th className="px-5 py-4">House</th>
+                  <th className="px-5 py-4">Dignity</th>
+                  <th className="px-5 py-4">Navamsa (D9)</th>
+                  <th className="px-5 py-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-800/80">
                 {data.planets.map((p) => (
                   <tr key={p.name} className="hover:bg-slate-800/40">
-                    <td className="px-4 py-3 font-semibold text-amber-300">
+                    <td className="px-5 py-4 font-semibold text-amber-300">
                       {p.name} <span className="text-xs text-slate-500">({p.abbr})</span>
                     </td>
-                    <td className="px-4 py-3 text-slate-200">{p.sign_name}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-300">{p.dms}</td>
-                    <td className="px-4 py-3 text-slate-300">
+                    <td className="px-5 py-4 text-slate-200">{p.sign_name}</td>
+                    <td className="px-5 py-4 font-mono text-sm text-slate-300">{p.dms}</td>
+                    <td className="px-5 py-4 text-slate-300">
                       {p.nakshatra} <span className="text-xs text-slate-500">(P{p.pada})</span>
                     </td>
-                    <td className="px-4 py-3 text-slate-200">House {p.house}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-4 text-slate-200">House {p.house}</td>
+                    <td className="px-5 py-4">
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full ${
                           p.dignity === 'Exalted' || p.dignity === 'Own Sign'
