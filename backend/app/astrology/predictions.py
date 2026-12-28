@@ -104,6 +104,21 @@ NAKSHATRA_STAR_TRAITS = {
     "Mercury": "articulate, analytical, witty, and adaptable across communication and commerce",
 }
 
+HOUSE_PLAIN_MEANING = {
+    1: "personal identity, presence, and how you carry yourself",
+    2: "family values, voice, and financial stability",
+    3: "courage, communication, skills, and self-driven effort",
+    4: "home, inner peace, emotional roots, and comfort",
+    5: "creativity, intelligence, romance, and joyful expression",
+    6: "daily work ethic, problem-solving, and health discipline",
+    7: "one-on-one relationships, marriage, and partnerships",
+    8: "deep research, transformation, and quiet resilience",
+    9: "luck, higher learning, travel, and guiding principles",
+    10: "career ambition, reputation, and public achievement",
+    11: "social networks, friendships, and long-term gains",
+    12: "imagination, solitude, foreign connections, and spiritual depth",
+}
+
 
 def build_detailed_predictions(
     lagna_sign: int,
@@ -167,7 +182,18 @@ def build_detailed_predictions(
             f"Lagna lord {lagna_lord} is placed in House {lagna_lord_p['house']} ({lagna_lord_p['sign_name']}, {lagna_lord_p['dignity']}), "
             f"directing your core life energy."
         ),
-        "plain_summary": f"At your core, you are {lagna_prof['personality']}. Emotionally, you are {star_trait}.",
+        "plain_summary": (
+            f"With {lagna_info['name']} as your rising sign, you naturally come across as {lagna_prof['personality']}. "
+            f"Because your ruling planet ({lagna_lord}) is in the {lagna_lord_p['house']}th house of {HOUSE_PLAIN_MEANING[lagna_lord_p['house']]}, "
+            f"much of your character and motivation revolves around that area. "
+            f"Beneath the surface, your birth star {nak_info['name']} makes you {star_trait}."
+        ),
+        "plain_highlights": [
+            f"Outer Character ({lagna_info['name']} Rising): {lagna_prof['personality'].capitalize()}.",
+            f"Main Life Drive ({lagna_lord} in House {lagna_lord_p['house']}): Drawn toward {HOUSE_PLAIN_MEANING[lagna_lord_p['house']]}.",
+            f"Emotional & Inner Nature ({nak_info['name']} Star): {star_trait.capitalize()}.",
+            f"Confidence & Thinking: Sun in House {sun_p['house']} shapes your willpower, while Mercury in House {merc_p['house']} shapes how you communicate.",
+        ],
         "star_lagna": (
             f"Born under {nak_info['name']} Nakshatra (Pada {moon_p['pada']}, ruled by {nak_info['lord']}, deity {nak_info['deity']}), "
             f"your emotional nature is {star_trait}. Your {nak_info['gan']} Gana and {moon_info['name']} Moon add "
@@ -188,7 +214,16 @@ def build_detailed_predictions(
             f"({tenth_lord_p['sign_name']}, {tenth_lord_p['dignity']}). In Dashamsha (D10), {tenth_lord} moves to {tenth_lord_p['dashamsha_sign_name']}, "
             f"showing how your career matures over time."
         ),
-        "plain_summary": f"You are naturally suited for {lagna_prof['career_fields']}. Steady, structured effort brings lasting recognition.",
+        "plain_summary": (
+            f"Your chart strongly suits {lagna_prof['career_fields']}. "
+            f"Your career planet ({tenth_lord}) sits in your {tenth_lord_p['house']}th house of {HOUSE_PLAIN_MEANING[tenth_lord_p['house']]}, "
+            f"meaning professional breakthroughs often come through that theme, while Saturn in House {sat_p['house']} builds lasting credibility over time."
+        ),
+        "plain_highlights": [
+            f"Best-Fit Domains: {lagna_prof['career_fields'].capitalize()}.",
+            f"Career Trigger ({tenth_lord} in House {tenth_lord_p['house']}): Work thrives when connected to {HOUSE_PLAIN_MEANING[tenth_lord_p['house']]}.",
+            f"Long-Term Growth: Saturn in House {sat_p['house']} rewards patience, consistency, and expertise.",
+        ],
         "star_lagna": (
             f"{lagna_info['name']} Lagna combined with {nak_info['name']} Star naturally favors {lagna_prof['career_fields']}. "
             f"Active Yogas ({yoga_names}) amplify recognition when you take ownership."
@@ -208,7 +243,16 @@ def build_detailed_predictions(
             f"{planets_by_name[second_lord]['dignity']}) and 11th house of gains by {eleventh_lord} "
             f"(House {planets_by_name[eleventh_lord]['house']}, {planets_by_name[eleventh_lord]['dignity']})."
         ),
-        "plain_summary": f"Your financial pattern: {lagna_prof['finance_style']}.",
+        "plain_summary": (
+            f"With {lagna_info['name']} rising, you {lagna_prof['finance_style']}. "
+            f"Your income planet ({eleventh_lord}) in House {planets_by_name[eleventh_lord]['house']} connects gains to {HOUSE_PLAIN_MEANING[planets_by_name[eleventh_lord]['house']]}, "
+            f"while Jupiter in House {jup_p['house']} guides long-term prosperity."
+        ),
+        "plain_highlights": [
+            f"Saving Style: {lagna_prof['finance_style'].capitalize()}.",
+            f"Main Income Channel: Connected to {HOUSE_PLAIN_MEANING[planets_by_name[eleventh_lord]['house']]} (House {planets_by_name[eleventh_lord]['house']}).",
+            f"Wealth Multiplier: Jupiter in House {jup_p['house']} ({jup_p['dignity']}) supports steady, ethical compounding.",
+        ],
         "star_lagna": (
             f"For {lagna_info['name']} Lagna, {lagna_prof['finance_style']}. "
             f"Jupiter (Dhana Karaka) in House {jup_p['house']} ({jup_p['sign_name']}, {jup_p['dignity']}) governs long-term abundance."
@@ -227,7 +271,16 @@ def build_detailed_predictions(
             f"Your 7th house of marriage is {SIGNS[seventh_sign]['name']}, ruled by {seventh_lord} in House {seventh_lord_p['house']} "
             f"({seventh_lord_p['sign_name']}, {seventh_lord_p['dignity']}). In Navamsa (D9), {seventh_lord} is in {seventh_lord_p['navamsa_sign_name']}."
         ),
-        "plain_summary": f"In relationships, you are {lagna_prof['marriage_style']}.",
+        "plain_summary": (
+            f"In relationships, you are {lagna_prof['marriage_style']}. "
+            f"Your partnership planet ({seventh_lord}) sits in the {seventh_lord_p['house']}th house of {HOUSE_PLAIN_MEANING[seventh_lord_p['house']]}, "
+            f"and Venus in House {ven_p['house']} shapes how you show affection and build domestic harmony."
+        ),
+        "plain_highlights": [
+            f"Relationship Style: {lagna_prof['marriage_style'].capitalize()}.",
+            f"Where You Meet / Bond: Through {HOUSE_PLAIN_MEANING[seventh_lord_p['house']]} (House {seventh_lord_p['house']}).",
+            f"Mangal Dosha Status: {doshas['mangal_dosha']['status']}.",
+        ],
         "star_lagna": (
             f"With {lagna_info['name']} Lagna, {lagna_prof['marriage_style']}. "
             f"Venus in House {ven_p['house']} ({ven_p['sign_name']}) and {nak_info['name']} Star ({nak_info['yoni']} Yoni) shape affection and partner compatibility."
@@ -250,10 +303,18 @@ def build_detailed_predictions(
             f"Physical vitality is anchored by Lagna lord {lagna_lord} in House {lagna_lord_p['house']} ({lagna_lord_p['dignity']}) "
             f"and 6th lord {sixth_lord} in House {planets_by_name[sixth_lord]['house']}."
         ),
-        "plain_summary": f"Pay special attention to {lagna_prof['health_focus']}. Consistent sleep and daily routine keep your energy balanced.",
+        "plain_summary": (
+            f"For your {lagna_info['name']} constitution, pay extra attention to {lagna_prof['health_focus']}. "
+            f"Your Moon in {moon_info['name']} ({nak_info['name']} star) links physical energy closely to your sleep quality and emotional calm."
+        ),
+        "plain_highlights": [
+            f"Areas to Care For: {lagna_prof['health_focus'].capitalize()}.",
+            f"Vitality Anchor: Lagna ruler {lagna_lord} in House {lagna_lord_p['house']} ({lagna_lord_p['dignity']}).",
+            f"Current Saturn Transit (Sade Sati): {doshas['sade_sati']['phase']}.",
+        ],
         "star_lagna": (
             f"{lagna_info['name']} Ascendant typically needs care around {lagna_prof['health_focus']}. "
-            f"Your {nak_info['name']} Moon ({nak_info['tatva'] if 'tatva' in nak_info else SIGNS[moon_sign]['element']} element) responds strongly to daily rhythm and sleep quality."
+            f"Your {nak_info['name']} Moon ({SIGNS[moon_sign]['element']} element) responds strongly to daily rhythm and sleep quality."
         ),
         "highlights": [
             f"Key areas to protect: {lagna_prof['health_focus']}",
@@ -270,7 +331,16 @@ def build_detailed_predictions(
             f"{cur_md} sits in House {cur_md_p['house']} ({cur_md_p['sign_name']}, {cur_md_p['dignity']}), "
             f"while {cur_ad} sits in House {cur_ad_p['house']} ({cur_ad_p['sign_name']}, {cur_ad_p['dignity']})."
         ),
-        "plain_summary": f"You are in an active {cur_md} major chapter and {cur_ad} sub-chapter, shaping your current priorities and opportunities.",
+        "plain_summary": (
+            f"Right now, you are in a {cur_md} major life chapter and {cur_ad} sub-chapter. "
+            f"This actively spotlights your {cur_md_p['house']}th house ({HOUSE_PLAIN_MEANING[cur_md_p['house']]}) "
+            f"and {cur_ad_p['house']}th house ({HOUSE_PLAIN_MEANING[cur_ad_p['house']]}), shaping your immediate priorities."
+        ),
+        "plain_highlights": [
+            f"Major Chapter ({cur_md}): Focuses on {HOUSE_PLAIN_MEANING[cur_md_p['house']]}.",
+            f"Sub-Chapter ({cur_ad}): Activates {HOUSE_PLAIN_MEANING[cur_ad_p['house']]}.",
+            f"Short-Term Timing ({cur_pd}): Fine-tunes daily momentum and decisions.",
+        ],
         "star_lagna": (
             f"Your birth star {nak_info['name']} ({nak_info['lord']}) sets your 120-year Vimshottari rhythm. "
             + (

@@ -116,6 +116,7 @@ export interface TargetedRemedy {
 export interface PredictionSection {
   overview: string;
   plain_summary?: string;
+  plain_highlights?: string[];
   star_lagna: string;
   highlights: string[];
   advice: string;

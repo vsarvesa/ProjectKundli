@@ -1211,6 +1211,13 @@ const PredictionCard: React.FC<{
           <p className="text-base text-slate-200 leading-relaxed">
             {section.plain_summary || section.overview}
           </p>
+          {section.plain_highlights && section.plain_highlights.length > 0 && (
+            <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+              {section.plain_highlights.map((h, i) => (
+                <li key={i}>{h}</li>
+              ))}
+            </ul>
+          )}
           <div className="text-sm text-emerald-300/95 border-l-2 border-emerald-500/60 pl-3.5 py-0.5">
             <span className="font-semibold">Guidance: </span>
             {section.advice}
