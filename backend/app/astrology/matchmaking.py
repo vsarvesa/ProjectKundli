@@ -292,17 +292,17 @@ def _generate_match_remedies(
     if k_map["Nadi"]["obtained"] == 0:
         couple_mantra = {
             "title": "Mahamrityunjaya Mantra (For Nadi & Health Harmony)",
-            "mantra": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam",
-            "mantra_devanagari": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्",
-            "mantra_phonetic": "Ohm • Tryam-ba-kam • Ya-jaa-ma-he • Su-gan-dhim • Push-ti-var-dha-nam",
-            "mantra_meaning": "Prayer to Lord Shiva for health, longevity, and vitality for both partners.",
+            "mantra": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan Mrityor Mukshiya Maamritat",
+            "mantra_devanagari": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय माऽमृतात् ॥",
+            "mantra_phonetic": "Ohm • Tryam-ba-kam • Ya-jaa-ma-he • Su-gan-dhim • Push-ti-var-dha-nam • Ur-vaa-ru-ka-mi-va • Ban-dha-naan • Mrit-yor • Muk-shee-ya • Maam-ri-taat",
+            "mantra_meaning": "Full Mahamrityunjaya prayer to Lord Shiva for health, longevity, and vitality for both partners.",
         }
     elif not manglik_compat["compatible"]:
         couple_mantra = {
             "title": "Mangal Shanti Mantra (For Mangal Balance)",
             "mantra": "Om Kram Krim Kraum Sah Bhaumaya Namah",
             "mantra_devanagari": "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
-            "mantra_phonetic": "Ohm • Kraam • Kreem • Kraum • Sah • Bhau-maa-ya • Na-mah",
+            "mantra_phonetic": "Ohm • Kraam • Kreem • Kraum • Sah • Bhau-maa-ya • Na-ma-ha",
             "mantra_meaning": "Harmonizes Mars energy for peaceful partnership and mutual patience.",
         }
     else:
@@ -310,7 +310,7 @@ def _generate_match_remedies(
             "title": "Ganesha Harmony Mantra (For Auspicious Beginnings)",
             "mantra": "Om Gam Ganapataye Namah",
             "mantra_devanagari": "ॐ गं गणपतये नमः",
-            "mantra_phonetic": "Ohm • Gam • Ga-na-pa-ta-ye • Na-mah",
+            "mantra_phonetic": "Ohm • Gum • Ga-na-pa-ta-ye • Na-ma-ha",
             "mantra_meaning": "Invokes Lord Ganesha to remove obstacles and bless the union with wisdom.",
         }
 

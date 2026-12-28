@@ -1,41 +1,51 @@
 import React, { useEffect, useState } from 'react';
 import { MapPin, Search, Sparkles, UserPlus } from 'lucide-react';
-import { createProfile, searchCities } from '../api';
+import { createProfile, searchCities, updateProfile } from '../api';
 import type { CitySuggestion, Profile } from '../types';
 
 interface Props {
   onCreated: (profile: Profile) => void;
+  initialProfile?: Profile | null;
+  onUpdated?: (profile: Profile) => void;
+  onCancel?: () => void;
 }
 
-export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
-  const [name, setName] = useState('');
-  const [gender, setGender] = useState('male');
-  const [dob, setDob] = useState('1996-08-15');
-  const [tob, setTob] = useState('09:30');
-  const [pobQuery, setPobQuery] = useState('');
+export const ProfileForm: React.FC<Props> = ({ onCreated, initialProfile, onUpdated, onCancel }) => {
+  const [name, setName] = useState(initialProfile?.name || '');
+  const [gender, setGender] = useState(initialProfile?.gender || 'male');
+  const [dob, setDob] = useState(initialProfile?.dob || '1996-08-15');
+  const [tob, setTob] = useState(initialProfile?.tob || '09:30');
+  const [pobQuery, setPobQuery] = useState(initialProfile?.pob || '');
   const [suggestions, setSuggestions] = useState<CitySuggestion[]>([]);
   const [selectedCity, setSelectedCity] = useState<CitySuggestion | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
   const [manualCoords, setManualCoords] = useState(false);
-  const [lat, setLat] = useState('28.6139');
-  const [lon, setLon] = useState('77.2090');
-  const [tz, setTz] = useState('Asia/Kolkata');
+  const [lat, setLat] = useState(initialProfile ? String(initialProfile.latitude) : '28.6139');
+  const [lon, setLon] = useState(initialProfile ? String(initialProfile.longitude) : '77.2090');
+  const [tz, setTz] = useState(initialProfile?.timezone || 'Asia/Kolkata');
   const [loading, setLoading] = useState(false);
+  const [cityError, setCityError] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (selectedCity && pobQuery === selectedCity.display_name) return;
     if (pobQuery.trim().length < 2) {
       setSuggestions([]);
+      setCityError('');
       return;
     }
     const timer = setTimeout(async () => {
       try {
+        setCityError('');
         const res = await searchCities(pobQuery.trim());
         setSuggestions(res);
         setShowDropdown(true);
+        if (res.length === 0) {
+          setCityError('No matching city found. Try another spelling or enter coordinates manually.');
+        }
       } catch {
         setSuggestions([]);
+        setCityError('Could not reach backend city lookup (make sure backend server is running on port 8000).');
       }
     }, 250);
     return () => clearTimeout(timer);
@@ -70,7 +80,7 @@ export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
 
     setLoading(true);
     try {
-      const profile = await createProfile({
+      const payload = {
         name: name.trim(),
         gender,
         dob,
@@ -79,11 +89,17 @@ export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
         latitude: numLat,
         longitude: numLon,
         timezone: tz || undefined,
-      });
-      setName('');
-      onCreated(profile);
+      };
+      if (initialProfile) {
+        const updated = await updateProfile(initialProfile.id, payload);
+        onUpdated?.(updated);
+      } else {
+        const profile = await createProfile(payload);
+        setName('');
+        onCreated(profile);
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create profile');
+      setError(err instanceof Error ? err.message : 'Failed to save profile');
     } finally {
       setLoading(false);
     }
@@ -94,12 +110,21 @@ export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-semibold text-amber-400 flex items-center gap-2">
-            <UserPlus className="w-5 h-5" /> Create Kundli Profile
+            <UserPlus className="w-5 h-5" /> {initialProfile ? `Edit Profile — ${initialProfile.name}` : 'Create Kundli Profile'}
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Enter birth details to generate full horoscope, charts, dashas & predictions
+            {initialProfile ? 'Update birth details and recalculate horoscope' : 'Enter birth details to generate full horoscope, charts, dashas & predictions'}
           </p>
         </div>
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="text-xs text-slate-400 hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer"
+          >
+            Cancel
+          </button>
+        )}
       </div>
 
       {error && (
@@ -184,6 +209,10 @@ export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
           />
         </div>
 
+        {cityError && (
+          <p className="text-xs text-amber-400 mt-1.5">{cityError}</p>
+        )}
+
         {showDropdown && suggestions.length > 0 && (
           <div className="absolute z-20 w-full mt-1.5 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl max-h-60 overflow-y-auto">
             {suggestions.map((c, idx) => (
@@ -246,7 +275,9 @@ export const ProfileForm: React.FC<Props> = ({ onCreated }) => {
         className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:opacity-50 text-slate-950 font-semibold py-2.5 px-5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
       >
         <Sparkles className="w-4 h-4" />
-        {loading ? 'Generating Kundli...' : 'Generate & Save Kundli Profile'}
+        {loading
+          ? initialProfile ? 'Updating Kundli...' : 'Generating Kundli...'
+          : initialProfile ? 'Save Changes & Recalculate Kundli' : 'Generate & Save Kundli Profile'}
       </button>
     </form>
   );

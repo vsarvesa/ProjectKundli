@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
-import { HeartHandshake, Plus, Sparkles, Trash2, User } from 'lucide-react';
+import { HeartHandshake, Pencil, Plus, Sparkles, Trash2, User } from 'lucide-react';
 import { deleteProfile, getProfileKundli, listProfiles } from './api';
 import { KundliDashboard } from './components/KundliDashboard';
 import { MatchmakingView } from './components/MatchmakingView';
 import { ProfileForm } from './components/ProfileForm';
 import type { KundliData, Profile } from './types';
 
-type AppView = 'kundli' | 'match' | 'create';
+type AppView = 'kundli' | 'match' | 'create' | 'edit';
 
 export function App() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [editingProfile, setEditingProfile] = useState<Profile | null>(null);
   const [kundli, setKundli] = useState<KundliData | null>(null);
   const [view, setView] = useState<AppView>('create');
   const [loadingKundli, setLoadingKundli] = useState(false);
@@ -172,13 +173,26 @@ export function App() {
                       </div>
                       <div className="text-[11px] text-slate-500 truncate mt-0.5">{p.pob}</div>
                     </div>
-                    <button
-                      onClick={(e) => handleDelete(p.id, e)}
-                      title="Delete profile"
-                      className="text-slate-500 hover:text-rose-400 p-1 rounded-lg opacity-70 group-hover:opacity-100 transition cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setEditingProfile(p);
+                          setView('edit');
+                        }}
+                        title="Edit profile"
+                        className="text-slate-500 hover:text-amber-400 p-1 rounded-lg opacity-70 group-hover:opacity-100 transition cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={(e) => handleDelete(p.id, e)}
+                        title="Delete profile"
+                        className="text-slate-500 hover:text-rose-400 p-1 rounded-lg opacity-70 group-hover:opacity-100 transition cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -189,6 +203,23 @@ export function App() {
         {/* Main Workspace */}
         <main className="lg:col-span-9">
           {view === 'create' && <ProfileForm onCreated={handleCreated} />}
+
+          {view === 'edit' && editingProfile && (
+            <ProfileForm
+              key={editingProfile.id}
+              initialProfile={editingProfile}
+              onCreated={handleCreated}
+              onUpdated={async (updated) => {
+                setProfiles((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+                setEditingProfile(null);
+                await handleSelectProfile(updated.id);
+              }}
+              onCancel={() => {
+                setEditingProfile(null);
+                setView(kundli ? 'kundli' : 'create');
+              }}
+            />
+          )}
 
           {view === 'kundli' && (
             loadingKundli ? (

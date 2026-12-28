@@ -168,6 +168,43 @@ export interface NumerologyData {
   };
 }
 
+export interface LiveTransitItem {
+  planet: string;
+  is_key_transit: boolean;
+  sign_name: string;
+  degree: number;
+  nakshatra: string;
+  house_from_moon: number;
+  house_from_lagna: number;
+  status: string;
+  astro_effect: string;
+  plain_effect: string;
+}
+
+export interface LiveTransitsData {
+  daily_panchang: {
+    date: string;
+    vara: string;
+    tithi: string;
+    nakshatra: string;
+    nakshatra_lord: string;
+    yoga: string;
+    karana: string;
+    moon_sign: string;
+  };
+  transits: LiveTransitItem[];
+}
+
+export interface MuhuratItem {
+  occasion: string;
+  favorable_days: string[];
+  auspicious_nakshatras: string[];
+  auspicious_tithis: string[];
+  avoid: string;
+  guidance: string;
+  basis: string;
+}
+
 export interface DailyRoutineItem {
   day: string;
   planet: string;
@@ -296,6 +333,8 @@ export interface KundliData {
   };
   daily_routine: DailyRoutineItem[];
   numerology?: NumerologyData;
+  live_transits?: LiveTransitsData;
+  muhurat?: MuhuratItem[];
 }
 
 export interface PartnerRemedy {
@@ -385,4 +424,16 @@ export interface MatchResult {
     person2_remedy: PartnerRemedy;
   };
   married_path_observations?: MarriedPathObservation[];
+  history_id?: number;
+}
+
+export interface MatchHistoryItem {
+  id: number;
+  person1_name: string;
+  person2_name: string;
+  total_points: number;
+  verdict: string;
+  rating: string;
+  result: MatchResult;
+  created_at: string;
 }

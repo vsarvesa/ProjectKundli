@@ -8,7 +8,17 @@ from pydantic import BaseModel, Field
 
 from .astrology.kundli import calculate_kundli
 from .astrology.matchmaking import match_kundlis
-from .db import create_profile, delete_profile, get_profile, init_db, list_profiles
+from .db import (
+    create_profile,
+    delete_match_history,
+    delete_profile,
+    get_profile,
+    init_db,
+    list_match_history,
+    list_profiles,
+    save_match_history,
+    update_profile,
+)
 from .services.geocoding import resolve_timezone, search_cities
 
 app = FastAPI(title="Kundli Studio API", version="1.0.0")
@@ -74,6 +84,17 @@ def api_get_profile(profile_id: int) -> dict:
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found")
     return profile
+
+
+@app.put("/api/profiles/{profile_id}")
+def api_update_profile(profile_id: int, payload: BirthInput) -> dict:
+    tz = payload.timezone or resolve_timezone(payload.latitude, payload.longitude)
+    data = payload.model_dump()
+    data["timezone"] = tz
+    updated = update_profile(profile_id, data)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    return updated
 
 
 @app.delete("/api/profiles/{profile_id}")
@@ -148,4 +169,19 @@ def api_match_kundlis(payload: MatchRequest) -> dict:
 
     k1 = _resolve_kundli(payload.person1_id, payload.person1, "Person 1")
     k2 = _resolve_kundli(payload.person2_id, payload.person2, "Person 2")
-    return match_kundlis(k1, k2)
+    result = match_kundlis(k1, k2)
+    saved = save_match_history(result)
+    result["history_id"] = saved["id"]
+    return result
+
+
+@app.get("/api/matches")
+def api_list_matches() -> list[dict]:
+    return list_match_history()
+
+
+@app.delete("/api/matches/{match_id}")
+def api_delete_match(match_id: int) -> dict:
+    if not delete_match_history(match_id):
+        raise HTTPException(status_code=404, detail="Match history item not found")
+    return {"deleted": True}

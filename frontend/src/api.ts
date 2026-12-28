@@ -1,4 +1,4 @@
-import type { CitySuggestion, KundliData, MatchResult, Profile } from './types';
+import type { CitySuggestion, KundliData, MatchHistoryItem, MatchResult, Profile } from './types';
 
 const BASE = '/api';
 
@@ -40,6 +40,21 @@ export function createProfile(payload: {
 
 export function deleteProfile(id: number): Promise<{ deleted: boolean }> {
   return request(`/profiles/${id}`, { method: 'DELETE' });
+}
+
+export function updateProfile(id: number, payload: BirthPayload): Promise<Profile> {
+  return request(`/profiles/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function listMatches(): Promise<MatchHistoryItem[]> {
+  return request('/matches');
+}
+
+export function deleteMatch(id: number): Promise<{ deleted: boolean }> {
+  return request(`/matches/${id}`, { method: 'DELETE' });
 }
 
 export function getProfileKundli(id: number): Promise<KundliData> {

@@ -130,9 +130,9 @@ SIGN_REMEDIES = {
         "gemstone": "Red Coral (Moonga)",
         "day": "Tuesday",
         "color": "Red / Saffron",
-        "mantra": "Om Angarakaya Namah",
+        "mantra": "Om Ang Angarakaya Namah",
         "mantra_devanagari": "ॐ अं अंगारकाय नमः",
-        "mantra_phonetic": "Ohm • Am • An-gaa-ra-kaa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Ung • Un-gaa-ra-kaa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Mangala (Mars), source of courage, energy, and protection.",
     },
     "Venus": {
@@ -141,7 +141,7 @@ SIGN_REMEDIES = {
         "color": "White / Cream",
         "mantra": "Om Shum Shukraya Namah",
         "mantra_devanagari": "ॐ शुं शुक्राय नमः",
-        "mantra_phonetic": "Ohm • Shum • Shuk-raa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Shum • Shuk-raa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Shukra (Venus), bestower of harmony, grace, and prosperity.",
     },
     "Mercury": {
@@ -150,7 +150,7 @@ SIGN_REMEDIES = {
         "color": "Green",
         "mantra": "Om Bum Budhaya Namah",
         "mantra_devanagari": "ॐ बुं बुधाय नमः",
-        "mantra_phonetic": "Ohm • Bum • Bu-dhaa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Bum • Bu-dhaa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Budha (Mercury), giver of wisdom, clarity, and eloquence.",
     },
     "Moon": {
@@ -159,7 +159,7 @@ SIGN_REMEDIES = {
         "color": "White / Silver",
         "mantra": "Om Som Somaya Namah",
         "mantra_devanagari": "ॐ सों सोमाय नमः",
-        "mantra_phonetic": "Ohm • Sohm • So-maa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Sohm • So-maa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Chandra (Moon), bringer of emotional peace and intuition.",
     },
     "Sun": {
@@ -168,7 +168,7 @@ SIGN_REMEDIES = {
         "color": "Gold / Orange",
         "mantra": "Om Hram Hrim Hraum Sah Suryaya Namah",
         "mantra_devanagari": "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
-        "mantra_phonetic": "Ohm • Hraam • Hreem • Hraum • Sah • Soor-yaa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Hraam • Hreem • Hraum • Sah • Soor-yaa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Surya (Sun), source of vitality, leadership, and inner light.",
     },
     "Jupiter": {
@@ -177,16 +177,16 @@ SIGN_REMEDIES = {
         "color": "Yellow",
         "mantra": "Om Brim Brihaspataye Namah",
         "mantra_devanagari": "ॐ बृं बृहस्पतये नमः",
-        "mantra_phonetic": "Ohm • Brim • Bri-has-pa-ta-ye • Na-mah",
+        "mantra_phonetic": "Ohm • Brim • Bri-has-pa-ta-ye • Na-ma-ha",
         "mantra_meaning": "Salutations to Brihaspati (Jupiter), teacher of wisdom, fortune, and dharma.",
     },
     "Saturn": {
         "gemstone": "Blue Sapphire (Neelam)",
         "day": "Saturday",
         "color": "Navy Blue / Black",
-        "mantra": "Om Sham Shanicharaya Namah",
+        "mantra": "Om Sham Shanaishcharaya Namah",
         "mantra_devanagari": "ॐ शं शनैश्चराय नमः",
-        "mantra_phonetic": "Ohm • Sham • Sha-nai-shcha-raa-ya • Na-mah",
+        "mantra_phonetic": "Ohm • Sham • Sha-nai-shcha-raa-ya • Na-ma-ha",
         "mantra_meaning": "Salutations to Shani (Saturn), grantor of discipline, patience, and steady rewards.",
     },
     "Rahu": {
@@ -195,7 +195,7 @@ SIGN_REMEDIES = {
         "color": "Smoky Grey / Electric Blue",
         "mantra": "Om Bhram Bhreem Bhraum Sah Rahave Namah",
         "mantra_devanagari": "ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः",
-        "mantra_phonetic": "Ohm • Bhraam • Bhreem • Bhraum • Sah • Raa-ha-ve • Na-mah",
+        "mantra_phonetic": "Ohm • Bhraam • Bhreem • Bhraum • Sah • Raa-ha-ve • Na-ma-ha",
         "mantra_meaning": "Salutations to Rahu, transforming restless ambition into clarity and strategic vision.",
     },
     "Ketu": {
@@ -203,8 +203,8 @@ SIGN_REMEDIES = {
         "day": "Tuesday",
         "color": "Earthy Brown / Saffron",
         "mantra": "Om Stram Streem Straum Sah Ketave Namah",
-        "mantra_devanagari": "ॐ स्रां स्रीं स्रौं सः केतवे नमः",
-        "mantra_phonetic": "Ohm • Sraam • Sreem • Sraum • Sah • Ke-ta-ve • Na-mah",
+        "mantra_devanagari": "ॐ स्त्रां स्त्रीं स्त्रौं सः केतवे नमः",
+        "mantra_phonetic": "Ohm • Straam • Streem • Straum • Sah • Ke-ta-ve • Na-ma-ha",
         "mantra_meaning": "Salutations to Ketu, awakener of spiritual insight, detachment, and inner wisdom.",
     },
 }

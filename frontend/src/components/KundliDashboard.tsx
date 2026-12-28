@@ -31,6 +31,7 @@ type TabKey =
   | 'pratyantardasha'
   | 'dasha_predictions'
   | 'predictions'
+  | 'transits'
   | 'numerology'
   | 'daily_routine';
 
@@ -49,6 +50,7 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
     { key: 'pratyantardasha', label: 'Pratyantardasha' },
     { key: 'dasha_predictions', label: 'Dasha Predictions' },
     { key: 'predictions', label: 'Predictions & Yogas' },
+    { key: 'transits', label: 'Transits & Muhurat' },
     { key: 'numerology', label: 'Numerology' },
     { key: 'daily_routine', label: 'Daily Routine' },
   ];
@@ -806,7 +808,134 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
         </div>
       )}
 
-      {/* TAB 7: Numerology */}
+      {/* TAB 7: Live Transits (Gochar), Daily Panchang & Muhurat */}
+      {tab === 'transits' && (
+        <div className="space-y-6">
+          {data.live_transits && (
+            <>
+              {/* Today's Live Panchang */}
+              <div className="bg-slate-900/80 border border-indigo-500/30 rounded-2xl p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-amber-400 flex items-center gap-2">
+                    <Sun className="w-4 h-4" /> Today&apos;s Live Panchang ({data.live_transits.daily_panchang.date})
+                  </h3>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                    {data.live_transits.daily_panchang.vara} • Moon in {data.live_transits.daily_panchang.moon_sign}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <InfoItem label="Tithi" value={data.live_transits.daily_panchang.tithi} />
+                  <InfoItem label="Nakshatra" value={`${data.live_transits.daily_panchang.nakshatra} (${data.live_transits.daily_panchang.nakshatra_lord})`} />
+                  <InfoItem label="Yoga" value={data.live_transits.daily_panchang.yoga} />
+                  <InfoItem label="Karana" value={data.live_transits.daily_panchang.karana} />
+                </div>
+              </div>
+
+              {/* Live Gochar Transits */}
+              <div className="space-y-3">
+                <h3 className="text-base font-semibold text-amber-400 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" /> Live Planetary Transits (Gochar Relative to Your Chart)
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {data.live_transits.transits.map((tr) => (
+                    <div
+                      key={tr.planet}
+                      className={`rounded-2xl p-4 border space-y-2 ${
+                        tr.is_key_transit
+                          ? 'bg-slate-900/90 border-amber-500/35'
+                          : 'bg-slate-900/65 border-slate-800'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-amber-300 text-sm">{tr.planet}</span>
+                          {!plainEnglish && (
+                            <span className="text-xs text-slate-400">
+                              {tr.sign_name} ({tr.degree}°) • {tr.nakshatra}
+                            </span>
+                          )}
+                        </div>
+                        <span
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
+                            tr.status === 'Favorable'
+                              ? 'bg-emerald-500/20 text-emerald-300'
+                              : 'bg-amber-500/20 text-amber-300'
+                          }`}
+                        >
+                          {tr.status}
+                        </span>
+                      </div>
+
+                      {!plainEnglish && (
+                        <div className="flex flex-wrap gap-1.5 text-[11px]">
+                          <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">
+                            House {tr.house_from_lagna} from Lagna
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                            House {tr.house_from_moon} from Moon
+                          </span>
+                        </div>
+                      )}
+
+                      <p className="text-xs text-slate-200 leading-relaxed">
+                        {plainEnglish ? tr.plain_effect : tr.astro_effect}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Auspicious Muhurat Suggestions */}
+          {data.muhurat && data.muhurat.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-base font-semibold text-amber-400 flex items-center gap-2">
+                <CalendarDays className="w-4 h-4" /> Auspicious Muhurat Suggestions
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {data.muhurat.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2.5">
+                      <h4 className="text-sm font-bold text-amber-300">{m.occasion}</h4>
+                      <div className="text-xs space-y-1.5">
+                        <div>
+                          <span className="text-slate-400">Best Days: </span>
+                          <span className="text-emerald-300 font-medium">{m.favorable_days.join(', ')}</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Auspicious Nakshatras: </span>
+                          <span className="text-slate-200">{m.auspicious_nakshatras.join(', ')}</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Favorable Tithis: </span>
+                          <span className="text-slate-200">{m.auspicious_tithis.join(', ')}</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Avoid: </span>
+                          <span className="text-rose-300">{m.avoid}</span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-indigo-200/90 bg-indigo-950/30 border border-indigo-500/20 rounded-xl px-3 py-2 leading-relaxed">
+                        {m.guidance}
+                      </p>
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      <span className="font-semibold text-slate-300">Basis: </span>
+                      {m.basis}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 8: Numerology */}
       {tab === 'numerology' && data.numerology && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

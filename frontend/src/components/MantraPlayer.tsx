@@ -85,8 +85,12 @@ export const MantraPlayer: React.FC<Props> = ({
       );
 
       // Only use Devanagari when a local Hindi voice is actually available;
-      // otherwise speak the clean phonetic/transliterated mantra so English voices read it clearly.
-      const textToSpeak = localHindi ? devanagari : phonetic.replace(/\s*•\s*/g, ', ');
+      // otherwise convert the phonetic guide into smooth, unbroken words for English TTS.
+      const smoothPhonetic = phonetic
+        .replace(/-/g, '')
+        .replace(/\s*•\s*/g, ', ')
+        .replace(/\bOhm\b/gi, 'Om');
+      const textToSpeak = localHindi ? devanagari : smoothPhonetic;
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
 
       if (localHindi) {

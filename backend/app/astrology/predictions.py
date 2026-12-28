@@ -304,7 +304,7 @@ def build_detailed_predictions(
             "basis": f"6th House ({SIGNS[sixth_sign]['name']}), 6th Lord {sixth_lord} (H{sixth_lord_p['house']}), Mars (H{mars_p['house']}), and 2nd/11th Houses.",
             "mantra": "Om Rinamochanaaya Mangalaaya Namah",
             "mantra_devanagari": "ॐ ऋणमोचनाय मंगलाय नमः",
-            "mantra_phonetic": "Ohm • Ri-na-mo-cha-naa-ya • Man-ga-laa-ya • Na-mah",
+            "mantra_phonetic": "Ohm • Ri-na-mo-cha-naa-ya • Man-ga-laa-ya • Na-ma-ha",
             "mantra_meaning": "Prayer to Lord Mangala for freedom from debts, loans, and financial strain.",
         },
         {
@@ -322,7 +322,7 @@ def build_detailed_predictions(
             "basis": f"4th House ({SIGNS[fourth_sign]['name']}), 4th Lord {fourth_lord} (H{fourth_lord_p['house']}), Moon (H{moon_p['house']}), and Venus (H{ven_p['house']}).",
             "mantra": "Om Som Somaya Namah",
             "mantra_devanagari": "ॐ सों सोमाय नमः",
-            "mantra_phonetic": "Ohm • Sohm • So-maa-ya • Na-mah",
+            "mantra_phonetic": "Ohm • Sohm • So-maa-ya • Na-ma-ha",
             "mantra_meaning": "Invokes lunar serenity, emotional peace, and heartfelt contentment.",
         },
         {
@@ -340,7 +340,7 @@ def build_detailed_predictions(
             "basis": f"8th House ({SIGNS[eighth_sign]['name']}), Rahu (H{rahu_p['house']}), Saturn (H{sat_p['house']}), and Sade Sati / Kaal Sati check.",
             "mantra": "Om Dum Durgayei Namah",
             "mantra_devanagari": "ॐ दुं दुर्गायै नमः",
-            "mantra_phonetic": "Ohm • Dum • Dur-gaa-yai • Na-mah",
+            "mantra_phonetic": "Ohm • Dum • Dur-gaa-yai • Na-ma-ha",
             "mantra_meaning": "Invokes Maa Durga's protective grace against negativity, fear, and hidden obstacles.",
         },
         {
@@ -356,10 +356,10 @@ def build_detailed_predictions(
             ),
             "plain_note": "Salt-water mopping, dusk camphor with cloves, and keeping your entrance bright and clutter-free clear heavy energy and restore calm at home.",
             "basis": f"4th House of Home ({SIGNS[fourth_sign]['name']}), 4th Lord {fourth_lord} (H{fourth_lord_p['house']}), 2nd House of Family, and Rahu (H{rahu_p['house']}).",
-            "mantra": "Om Bhur Bhuvah Svah Tat Savitur Varenyam",
-            "mantra_devanagari": "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यम्",
-            "mantra_phonetic": "Ohm • Bhoor • Bhu-vah • Svah • Tat • Sa-vi-tur • Va-ren-yam",
-            "mantra_meaning": "Sacred Gayatri invocation that purifies the home environment and invites clarity and peace.",
+            "mantra": "Om Bhur Bhuvah Svah Tat Savitur Varenyam, Bhargo Devasya Dhimahi Dhiyo Yo Nah Prachodayat",
+            "mantra_devanagari": "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ॥",
+            "mantra_phonetic": "Ohm • Bhoor • Bhu-vah • Svah • Tat • Sa-vi-tur • Va-ren-yam • Bhar-go • De-vas-ya • Dhee-ma-hi • Dhi-yo • Yo • Nah • Pra-cho-da-yaat",
+            "mantra_meaning": "Full Gayatri Mantra that purifies the home environment and invites clarity, wisdom, and peace.",
         },
         {
             "category": "Recovery from Constant Health Issues",
@@ -375,10 +375,10 @@ def build_detailed_predictions(
             ),
             "plain_note": "Alongside proper medical care, morning sunlight, regular warm meals, rest, and the Mahamrityunjaya healing prayer support steady recovery and resilience.",
             "basis": f"Lagna ({lagna_info['name']}), Lagna Lord {lagna_lord} (H{lagna_lord_p['house']}), 6th Lord {sixth_lord} (H{sixth_lord_p['house']}), Sun (H{sun_p['house']}), and Moon (H{moon_p['house']}).",
-            "mantra": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam",
-            "mantra_devanagari": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्",
-            "mantra_phonetic": "Ohm • Tryam-ba-kam • Ya-jaa-ma-he • Su-gan-dhim • Push-ti-var-dha-nam",
-            "mantra_meaning": "Sacred Mahamrityunjaya healing prayer to Lord Shiva for vitality, recovery, and freedom from lingering ailments.",
+            "mantra": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan Mrityor Mukshiya Maamritat",
+            "mantra_devanagari": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय माऽमृतात् ॥",
+            "mantra_phonetic": "Ohm • Tryam-ba-kam • Ya-jaa-ma-he • Su-gan-dhim • Push-ti-var-dha-nam • Ur-vaa-ru-ka-mi-va • Ban-dha-naan • Mrit-yor • Muk-shee-ya • Maam-ri-taat",
+            "mantra_meaning": "Full Mahamrityunjaya healing prayer to Lord Shiva for vitality, recovery, and freedom from lingering ailments.",
         },
     ]
 

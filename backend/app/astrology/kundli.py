@@ -23,6 +23,7 @@ from .constants import (
 )
 from .predictions import LAGNA_PROFILES, NAKSHATRA_STAR_TRAITS, build_detailed_predictions
 from .numerology import calculate_numerology
+from .transits import calculate_live_transits_and_panchang, calculate_muhurat_suggestions
 
 PLANET_BODIES = {
     "Sun": astronomy.Body.Sun,
@@ -835,6 +836,8 @@ def calculate_kundli(
     predictions = build_detailed_predictions(lagna_sign, moon_sign, moon_nak_idx, planets_by_name, dasha_info, doshas, yogas)
     daily_routine = _generate_daily_routine(lagna_sign, dasha_info)
     numerology = calculate_numerology(name, dob)
+    live_transits = calculate_live_transits_and_panchang(lagna_sign, moon_sign, timezone)
+    muhurat = calculate_muhurat_suggestions(lagna_sign, moon_sign, moon_nak_idx, planets_by_name, dasha_info)
 
     nak_info = NAKSHATRAS[moon_nak_idx]
     lagna_prof = LAGNA_PROFILES[lagna_sign]
@@ -917,4 +920,6 @@ def calculate_kundli(
         "predictions": predictions,
         "daily_routine": daily_routine,
         "numerology": numerology,
+        "live_transits": live_transits,
+        "muhurat": muhurat,
     }

@@ -8,14 +8,16 @@ import {
   Gem,
   Heart,
   HeartHandshake,
+  History,
   MapPin,
   Search,
   Sparkles,
+  Trash2,
   User,
 } from 'lucide-react';
-import { createProfile, matchKundliRequest, searchCities } from '../api';
+import { createProfile, deleteMatch, listMatches, matchKundliRequest, searchCities } from '../api';
 import type { BirthPayload } from '../api';
-import type { CitySuggestion, MatchResult, PartnerRemedy, Profile } from '../types';
+import type { CitySuggestion, MatchHistoryItem, MatchResult, PartnerRemedy, Profile } from '../types';
 import { MantraPlayer } from './MantraPlayer';
 
 interface Props {
@@ -65,8 +67,15 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
   const [girl, setGirl] = useState<PartnerDraft>(DEFAULT_GIRL);
   const [saveNewProfiles, setSaveNewProfiles] = useState(false);
   const [result, setResult] = useState<MatchResult | null>(null);
+  const [history, setHistory] = useState<MatchHistoryItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    listMatches()
+      .then(setHistory)
+      .catch(() => {});
+  }, []);
 
   const buildPartnerInput = async (
     draft: PartnerDraft,
@@ -117,6 +126,7 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
         person2: p2.birth,
       });
       setResult(res);
+      listMatches().then(setHistory).catch(() => {});
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to calculate match');
     } finally {
@@ -183,6 +193,46 @@ export const MatchmakingView: React.FC<Props> = ({ profiles, plainEnglish = fals
           {loading ? 'Calculating 36-Point Match...' : 'Match Kundlis & Generate Full Report'}
         </button>
       </form>
+
+      {history.length > 0 && (
+        <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <History className="w-3.5 h-3.5 text-amber-400" /> Saved Match History ({history.length})
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {history.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => setResult(item.result)}
+                className="group bg-slate-950/70 hover:bg-slate-800/60 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 cursor-pointer transition flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-slate-100 truncate">
+                    {item.person1_name} &amp; {item.person2_name}
+                  </div>
+                  <div className="text-[11px] text-amber-300 mt-0.5">
+                    {item.total_points}/36 • {item.rating}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    await deleteMatch(item.id);
+                    setHistory((prev) => prev.filter((m) => m.id !== item.id));
+                  }}
+                  title="Delete match history"
+                  className="text-slate-500 hover:text-rose-400 p-1 opacity-70 group-hover:opacity-100 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {result && (
         <div className="space-y-6 pt-2">
@@ -475,18 +525,25 @@ const PartnerInputCard: React.FC<PartnerInputCardProps> = ({
 }) => {
   const [suggestions, setSuggestions] = useState<CitySuggestion[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [cityError, setCityError] = useState('');
 
   useEffect(() => {
     if (draft.mode !== 'new' || draft.pob.trim().length < 2) {
       setSuggestions([]);
+      setCityError('');
       return;
     }
     const timer = setTimeout(async () => {
       try {
+        setCityError('');
         const res = await searchCities(draft.pob.trim());
         setSuggestions(res);
+        if (res.length === 0) {
+          setCityError('No matching city found.');
+        }
       } catch {
         setSuggestions([]);
+        setCityError('Cannot reach backend city lookup (port 8000).');
       }
     }, 250);
     return () => clearTimeout(timer);
@@ -599,6 +656,9 @@ const PartnerInputCard: React.FC<PartnerInputCardProps> = ({
             <div className="text-[11px] text-slate-500 mt-1">
               {draft.latitude.toFixed(2)}°, {draft.longitude.toFixed(2)}° ({draft.timezone})
             </div>
+            {cityError && (
+              <div className="text-[11px] text-amber-400 mt-1">{cityError}</div>
+            )}
 
             {showDropdown && suggestions.length > 0 && (
               <div className="absolute z-20 w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl max-h-48 overflow-y-auto">
