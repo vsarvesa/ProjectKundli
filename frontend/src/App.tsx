@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { HeartHandshake, Pencil, Plus, Sparkles, Trash2, User } from 'lucide-react';
+import { HeartHandshake, Moon, Pencil, Plus, Sparkles, Sun, Trash2, User } from 'lucide-react';
 import { deleteProfile, getProfileKundli, listProfiles } from './api';
 import { KundliDashboard } from './components/KundliDashboard';
 import { MatchmakingView } from './components/MatchmakingView';
@@ -16,6 +16,16 @@ export function App() {
   const [view, setView] = useState<AppView>('create');
   const [loadingKundli, setLoadingKundli] = useState(false);
   const [plainEnglish, setPlainEnglish] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   const loadProfiles = async () => {
     try {
@@ -71,7 +81,7 @@ export function App() {
     <div className="min-h-screen text-slate-100 flex flex-col">
       {/* Top Navbar */}
       <header className="border-b border-white/10 bg-slate-950/70 backdrop-blur-xl sticky top-0 z-30 no-print">
-        <div className="max-w-[1540px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-5 sm:px-10 h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-bold">
               <Sparkles className="w-5 h-5" />
@@ -83,6 +93,15 @@ export function App() {
           </div>
 
           <nav className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              title={darkMode ? 'Switch to Warm Daylight theme' : 'Switch to Soft Dark theme'}
+              className="px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 flex items-center gap-1.5 transition cursor-pointer"
+            >
+              {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+              {darkMode ? 'Daylight' : 'Soft Dark'}
+            </button>
             <div className="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px] mr-1">
               <button
                 type="button"
@@ -139,9 +158,9 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <div className="max-w-[1540px] w-full mx-auto px-5 sm:px-10 py-8 sm:py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div className="w-full px-5 sm:px-10 py-8 flex-1 flex flex-col lg:flex-row gap-8">
         {/* Saved Profiles Sidebar */}
-        <aside className="lg:col-span-3 space-y-4 no-print">
+        <aside className="w-full lg:w-64 xl:w-72 shrink-0 space-y-4 no-print">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
               Saved Profiles ({profiles.length})
@@ -201,7 +220,7 @@ export function App() {
         </aside>
 
         {/* Main Workspace */}
-        <main className="lg:col-span-9">
+        <main className="flex-1 min-w-0">
           {view === 'create' && <ProfileForm onCreated={handleCreated} />}
 
           {view === 'edit' && editingProfile && (

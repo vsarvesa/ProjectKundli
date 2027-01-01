@@ -5,17 +5,133 @@
     font-size: 16px;
   }
   body {
-    background-color: #070a12;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.14), transparent),
-      radial-gradient(ellipse 60% 40% at 85% 15%, rgba(245, 158, 11, 0.08), transparent);
-    background-attachment: fixed;
-    color: #f1f5f9;
+    background-color: #121722;
+    color: #e2e8f0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
+}
+
+/* Eye-Comfort Warm Ivory Light Theme (default when html does not have .dark) */
+html:not(.dark) body {
+  background-color: #f6f4ef;
+  background-image: none;
+  color: #1e293b;
+}
+
+html:not(.dark) header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #e5e1d8 !important;
+}
+
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-900\/65,
+html:not(.dark) .bg-slate-900\/60,
+html:not(.dark) .bg-slate-900\/55,
+html:not(.dark) .bg-slate-900\/90,
+html:not(.dark) .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #e5e1d8 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+}
+
+html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-950\/80,
+html:not(.dark) .bg-slate-950\/70,
+html:not(.dark) .bg-slate-950\/60,
+html:not(.dark) .bg-slate-950\/50 {
+  background-color: #f3f0e8 !important;
+  border-color: #dfd9cc !important;
+  color: #1e293b !important;
+}
+
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/80 {
+  background-color: #ede9df !important;
+  color: #334155 !important;
+}
+
+html:not(.dark) .from-indigo-950\/60,
+html:not(.dark) .from-rose-950\/35,
+html:not(.dark) .bg-amber-950\/10,
+html:not(.dark) .bg-amber-950\/15,
+html:not(.dark) .bg-emerald-950\/20,
+html:not(.dark) .bg-emerald-950\/30,
+html:not(.dark) .bg-emerald-950\/40,
+html:not(.dark) .bg-emerald-950\/50 {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border-color: #dfd9cc !important;
+}
+
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-200,
+html:not(.dark) .text-amber-200\/90 {
+  color: #b45309 !important;
+}
+
+html:not(.dark) .text-indigo-300,
+html:not(.dark) .text-indigo-200\/90,
+html:not(.dark) .text-indigo-200\/95 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) .text-emerald-400,
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-300\/90,
+html:not(.dark) .text-emerald-300\/95,
+html:not(.dark) .text-emerald-200,
+html:not(.dark) .text-emerald-200\/95 {
+  color: #047857 !important;
+}
+
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400 {
+  color: #be123c !important;
+}
+
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/80,
+html:not(.dark) .border-slate-800\/70,
+html:not(.dark) .border-slate-800\/60,
+html:not(.dark) .border-slate-700,
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-white\/8,
+html:not(.dark) .divide-slate-800 > :not(:last-child),
+html:not(.dark) .divide-slate-800\/80 > :not(:last-child) {
+  border-color: #e5e1d8 !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) select {
+  background-color: #faf9f5 !important;
+  color: #1e293b !important;
+  border-color: #d6d1c4 !important;
+}
+
+/* Keep active amber pill buttons high-contrast */
+html:not(.dark) .bg-amber-500,
+html:not(.dark) .from-amber-400 {
+  color: #0f172a !important;
 }
 
 @media print {
