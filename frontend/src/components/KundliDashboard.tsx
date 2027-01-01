@@ -417,8 +417,22 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
                   Select a Mahadasha and Antardasha to inspect fine-grained timing
                 </p>
               </div>
-              <div className="text-xs bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 px-3 py-1.5 rounded-xl">
-                Active: {data.dasha.current_mahadasha} → {data.dasha.current_antardasha} → {data.dasha.current_pratyantardasha}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="text-xs bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 px-3 py-1.5 rounded-xl">
+                  Active Now: {data.dasha.current_mahadasha} → {data.dasha.current_antardasha} → {data.dasha.current_pratyantardasha}
+                </div>
+                {(pdMdLord !== data.dasha.current_mahadasha || pdAdLord !== data.dasha.current_antardasha) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPdMdLord(data.dasha.current_mahadasha);
+                      setPdAdLord(data.dasha.current_antardasha);
+                    }}
+                    className="text-xs px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 font-medium cursor-pointer"
+                  >
+                    Jump to Active
+                  </button>
+                )}
               </div>
             </div>
 
@@ -462,7 +476,9 @@ export const KundliDashboard: React.FC<Props> = ({ data, plainEnglish = false })
           </div>
 
           <div className="space-y-4">
-            {selectedPdAd.pratyantardashas.map((pd) => (
+            {[...selectedPdAd.pratyantardashas]
+              .sort((a, b) => (a.is_current === b.is_current ? 0 : a.is_current ? -1 : 1))
+              .map((pd) => (
               <div
                 key={pd.lord}
                 className={`rounded-2xl p-5 border space-y-3 ${
